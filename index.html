@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Event Calendar</h1>
+            <p>Manage your events and never miss an important date</p>
+        </header>
+
+        <main>
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <button id="prev-month" class="nav-btn">&lt;</button>
+                    <h2 id="current-month">Month Year</h2>
+                    <button id="next-month" class="nav-btn">&gt;</button>
+                </div>
+                <div class="calendar">
+                    <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+                    <div id="calendar-days" class="calendar-days"></div>
+                </div>
+            </div>
+
+            <div class="events-section">
+                <div class="events-header">
+                    <h2>Events</h2>
+                    <button id="add-event-btn" class="btn-primary">Add Event</button>
+                </div>
+                <div id="events-list" class="events-list"></div>
+            </div>
+        </main>
+
+        <div id="event-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Add New Event</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="event-form">
+                    <div class="form-group">
+                        <label for="event-title">Event Title</label>
+                        <input type="text" id="event-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-description">Description</label>
+                        <textarea id="event-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-date">Date</label>
+                        <input type="date" id="event-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-time">Time</label>
+                        <input type="time" id="event-time">
+                    </div>
+                    <div class="form-group">
+                        <label for="event-notification">
+                            <input type="checkbox" id="event-notification">
+                            Enable Notification
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancel-event" class="btn-secondary">Cancel</button>
+                        <button type="submit" id="save-event" class="btn-primary">Save Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="notification-permission" class="notification-permission">
+            <p>Allow notifications to get reminders for your events?</p>
+            <button id="allow-notifications" class="btn-primary">Allow</button>
+            <button id="deny-notifications" class="btn-secondary">Not Now</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
